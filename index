@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADS Lab – Viva Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --card: #13161e;
+    --border: #252a38;
+    --accent1: #4fffb0;
+    --accent2: #4fc3ff;
+    --accent3: #ff6b8a;
+    --accent4: #ffc94f;
+    --accent5: #c084fc;
+    --text: #e8ecf5;
+    --muted: #7a849a;
+    --code-bg: #0a0c12;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #0d0f14 0%, #101525 50%, #0d0f14 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 52px 40px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79,255,176,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(79,255,176,0.1);
+    border: 1px solid rgba(79,255,176,0.3);
+    color: var(--accent1);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 5vw, 46px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 14px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p { color: var(--muted); font-size: 15px; max-width: 620px; }
+
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 18px 40px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-pills a {
+    text-decoration: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-pills a:hover { color: var(--accent2); border-color: var(--accent2); background: rgba(79,195,255,0.07); }
+  .nav-pills a.p1 { border-color: rgba(79,255,176,0.4); color: var(--accent1); }
+  .nav-pills a.p2 { border-color: rgba(79,195,255,0.4); color: var(--accent2); }
+  .nav-pills a.p3 { border-color: rgba(255,107,138,0.4); color: var(--accent3); }
+  .nav-pills a.p4 { border-color: rgba(255,201,79,0.4);  color: var(--accent4); }
+  .nav-pills a.p5 { border-color: rgba(192,132,252,0.4); color: var(--accent5); }
+  .nav-pills a.p6 { border-color: rgba(255,107,138,0.4); color: var(--accent3); }
+
+  main { max-width: 980px; margin: 0 auto; padding: 44px 24px 100px; }
+
+  .practical {
+    margin-bottom: 72px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .practical-header {
+    padding: 26px 30px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .p-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 5px 12px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .practical-header h2 { font-size: 21px; font-weight: 800; margin-bottom: 3px; }
+  .practical-header .file-tag { color: var(--muted); font-size: 12px; font-family: 'Space Mono', monospace; }
+  .practical-body { padding: 30px 32px; }
+
+  /* per-practical accent colours */
+  .c1 .p-num { background: rgba(79,255,176,0.12); color: var(--accent1); border: 1px solid rgba(79,255,176,0.3); }
+  .c1 .practical-header { background: linear-gradient(90deg, rgba(79,255,176,0.05), transparent); }
+  .c1 .section-title::before { background: var(--accent1); }
+  .c2 .p-num { background: rgba(79,195,255,0.12); color: var(--accent2); border: 1px solid rgba(79,195,255,0.3); }
+  .c2 .practical-header { background: linear-gradient(90deg, rgba(79,195,255,0.05), transparent); }
+  .c2 .section-title::before { background: var(--accent2); }
+  .c3 .p-num { background: rgba(255,107,138,0.12); color: var(--accent3); border: 1px solid rgba(255,107,138,0.3); }
+  .c3 .practical-header { background: linear-gradient(90deg, rgba(255,107,138,0.05), transparent); }
+  .c3 .section-title::before { background: var(--accent3); }
+  .c4 .p-num { background: rgba(255,201,79,0.12);  color: var(--accent4); border: 1px solid rgba(255,201,79,0.3); }
+  .c4 .practical-header { background: linear-gradient(90deg, rgba(255,201,79,0.05),  transparent); }
+  .c4 .section-title::before { background: var(--accent4); }
+  .c5 .p-num { background: rgba(192,132,252,0.12); color: var(--accent5); border: 1px solid rgba(192,132,252,0.3); }
+  .c5 .practical-header { background: linear-gradient(90deg, rgba(192,132,252,0.05), transparent); }
+  .c5 .section-title::before { background: var(--accent5); }
+  .c6 .p-num { background: rgba(255,107,138,0.12); color: var(--accent3); border: 1px solid rgba(255,107,138,0.3); }
+  .c6 .practical-header { background: linear-gradient(90deg, rgba(255,107,138,0.05), transparent); }
+  .c6 .section-title::before { background: var(--accent3); }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 36px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text);
+  }
+  .section-title::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 20px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* paragraphs inside sections */
+  .section p {
+    color: #cdd5e8;
+    margin-bottom: 12px;
+    font-size: 14.5px;
+    line-height: 1.8;
+  }
+  .section p strong { color: #fff; }
+  .section ul, .section ol {
+    padding-left: 22px;
+    color: #cdd5e8;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .section ul li, .section ol li { margin-bottom: 7px; line-height: 1.75; }
+  .section ul li strong, .section ol li strong { color: #fff; }
+
+  /* inline code */
+  code {
+    font-family: 'Space Mono', monospace;
+    font-size: 12.5px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: var(--accent2);
+  }
+
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 16px 0;
+    overflow: hidden;
+  }
+  .code-label {
+    padding: 8px 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: rgba(255,255,255,0.025);
+    border-bottom: 1px solid var(--border);
+  }
+  pre {
+    padding: 18px 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    line-height: 1.75;
+    overflow-x: auto;
+    color: #b8cce0;
+    white-space: pre;
+  }
+  .cm  { color: #4e5f72; font-style: italic; }
+  .kw  { color: #4fffb0; }
+  .ty  { color: #4fc3ff; }
+  .fn  { color: #ffc94f; }
+  .st  { color: #ff9eb5; }
+  .nu  { color: #c084fc; }
+  .op  { color: #ff6b8a; }
+
+  /* ── CALLOUT BOXES ── */
+  .analogy-box {
+    background: rgba(79,195,255,0.05);
+    border: 1px solid rgba(79,195,255,0.2);
+    border-left: 4px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 14px;
+    color: #b8d4e8;
+  }
+  .analogy-box strong { color: var(--accent2); }
+
+  .key-box {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-top: 18px;
+  }
+  .key-box-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .key-box ul { padding-left: 20px; font-size: 13.5px; color: #cdd5e8; }
+  .key-box ul li { margin-bottom: 6px; }
+  .key-box ul li strong { color: #fff; }
+
+  .viva-tip {
+    display: flex;
+    gap: 12px;
+    background: rgba(255,201,79,0.06);
+    border: 1px solid rgba(255,201,79,0.2);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-top: 16px;
+    font-size: 13.5px;
+    color: #e8d9b0;
+    line-height: 1.7;
+  }
+  .viva-tip .icon { font-size: 18px; flex-shrink: 0; }
+
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: #252a38; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">ADS LAB · VIVA PREP</div>
+  <h1>Advanced Data Structures<br>Complete Code Guide</h1>
+  <p>Every practical explained section by section — what each piece of code does, why it works, and what to say in your viva. No assumed knowledge. Read this once, you'll be solid. 💪</p>
+</div>
+
+<nav class="nav-pills">
+  <a href="#p1" class="p1">P1 · BST</a>
+  <a href="#p2" class="p2">P2 · TBT</a>
+  <a href="#p3" class="p3">P3 · AVL</a>
+  <a href="#p4k" class="p4">P4 · Kruskal's</a>
+  <a href="#p4p" class="p4">P4 · Prim's</a>
+  <a href="#p5" class="p5">P5 · Heap Sort</a>
+  <a href="#p6" class="p6">P6 · Probabilistic</a>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════════════════════════
+     P1 — BST
+═══════════════════════════════════════════════════════════ -->
+<div class="practical c1" id="p1">
+  <div class="practical-header">
+    <span class="p-num">PRACTICAL 1</span>
+    <div>
+      <h2>Binary Search Tree (BST)</h2>
+      <div class="file-tag">P1_BST.cpp — Insert · Delete · Search · 7 Traversals</div>
+    </div>
+  </div>
+  <div class="practical-body">
+
+    <div class="section">
+      <div class="section-title">🌳 Big Picture — What is a BST?</div>
+      <p>A Binary Search Tree is a tree where every single node follows <strong>one golden rule: all values smaller than me go to my LEFT side, all values larger than me go to my RIGHT side.</strong> Every node enforces this rule for its own subtree.</p>
+      <p>So if you insert the numbers 50, 30, 70, 20, 40 one by one — 50 becomes root, 30 goes left of 50 (smaller), 70 goes right of 50 (larger), 20 goes left of 30, 40 goes right of 30. The tree automatically organizes data.</p>
+      <p>The huge benefit of this: when you <strong>search for a value, you eliminate half the tree at every step</strong> — just like binary search. If the value you're looking for is smaller than the current node, you ONLY go left — the entire right side is thrown away. This makes search O(log n) on average.</p>
+      <div class="analogy-box"><strong>Real life analogy:</strong> It's like a dictionary. When you search "mango", you open the middle — if the middle page is "p", you go left half. You never read the entire dictionary from A to Z.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">📦 Section 1 — The Node Structure & createNode()</div>
+      <p>Before we can build any tree, we need to define what a single <strong>node</strong> looks like. A node is just one box in the tree that holds:</p>
+      <ul>
+        <li><strong>data</strong> — the actual integer value stored in this node</li>
+        <li><strong>left</strong> — a pointer (arrow) pointing to the left child node</li>
+        <li><strong>right</strong> — a pointer (arrow) pointing to the right child node</li>
+      </ul>
+      <p>When a node has no children (it's a leaf), both left and right are <code>NULL</code> — meaning they point to nothing.</p>
+      <div class="code-block">
+        <div class="code-label">struct node + createNode()</div>
+        <pre><span class="kw">struct</span> <span class="ty">node</span> {
+    <span class="ty">int</span> data;
+    <span class="ty">struct node</span> *left;
+    <span class="ty">struct node</span> *right;
+};
+
+<span class="ty">struct node</span>* <span class="fn">createNode</span>(<span class="ty">int</span> val) {
+    <span class="ty">struct node</span> *temp = (<span class="ty">struct node</span>*) <span class="fn">malloc</span>(<span class="kw">sizeof</span>(<span class="ty">struct node</span>));
+    temp->data  = val;   <span class="cm">// store the value</span>
+    temp->left  = NULL;  <span class="cm">// no left child yet</span>
+    temp->right = NULL;  <span class="cm">// no right child yet</span>
+    <span class="kw">return</span> temp;         <span class="cm">// return the newly made node</span>
+}</pre>
+      </div>
+      <p><strong>What createNode does step by step:</strong></p>
+      <ol>
+        <li><code>malloc(sizeof(struct node))</code> — asks the computer for memory big enough to hold one node. <code>sizeof</code> tells it exactly how many bytes are needed.</li>
+        <li>We cast it to <code>(struct node*)</code> so the compiler knows what type it is.</li>
+        <li>We store the value passed in (<code>val</code>) into <code>temp->data</code>.</li>
+        <li>We set both children to <code>NULL</code> because a brand new node has no children.</li>
+        <li>We return this new node so the caller can use it.</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <div class="section-title">➕ Section 2 — insertNode()</div>
+      <p>This function takes the current tree (root) and a value to insert. It uses <strong>recursion</strong> — it keeps calling itself on smaller and smaller parts of the tree until it finds the right empty spot.</p>
+      <div class="code-block">
+        <div class="code-label">insertNode — recursive BST insert</div>
+        <pre><span class="ty">struct node</span>* <span class="fn">insertNode</span>(<span class="ty">struct node</span>* node, <span class="ty">int</span> val) {
+    <span class="kw">if</span> (node == NULL)
+        <span class="kw">return</span> <span class="fn">createNode</span>(val);         <span class="cm">// found an empty spot! put it here</span>
+
+    <span class="kw">if</span> (val &lt; node->data)
+        node->left = <span class="fn">insertNode</span>(node->left, val);  <span class="cm">// go left</span>
+    <span class="kw">else if</span> (val &gt; node->data)
+        node->right = <span class="fn">insertNode</span>(node->right, val); <span class="cm">// go right</span>
+
+    <span class="kw">return</span> node; <span class="cm">// return this node (unchanged) back up</span>
+}</pre>
+      </div>
+      <p><strong>How it works, step by step:</strong></p>
+      <ol>
+        <li><strong>Base case:</strong> If <code>node == NULL</code>, we've reached an empty spot in the tree. We create a new node here and return it. This is where the new value gets placed.</li>
+        <li><strong>Go left?</strong> If the value to insert is <em>less than</em> the current node's data, we recursively call <code>insertNode</code> on the left subtree. Whatever comes back becomes the new left child.</li>
+        <li><strong>Go right?</strong> If the value is <em>greater than</em> the current node's data, we go right.</li>
+        <li><strong>Return node:</strong> After inserting into a subtree, we return the current node itself — this is how the tree "reconnects" as the recursion unwinds back up.</li>
+      </ol>
+      <p><strong>Example trace:</strong> Tree has root 50. Insert 30. Is 30 &lt; 50? Yes → go left. Left of 50 is NULL → create node 30 there. Done.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔍 Section 3 — searchNode()</div>
+      <p>Search works exactly like insert — follow the BST rule to navigate left or right until either you find the value or hit NULL (not found).</p>
+      <div class="code-block">
+        <div class="code-label">searchNode — recursive search</div>
+        <pre><span class="ty">int</span> <span class="fn">searchNode</span>(<span class="ty">struct node</span>* root, <span class="ty">int</span> key) {
+    <span class="kw">if</span> (root == NULL)        <span class="kw">return</span> <span class="nu">0</span>; <span class="cm">// reached end, not found</span>
+    <span class="kw">if</span> (root->data == key)   <span class="kw">return</span> <span class="nu">1</span>; <span class="cm">// found it! return 1 (true)</span>
+    <span class="kw">if</span> (key &lt; root->data)
+        <span class="kw">return</span> <span class="fn">searchNode</span>(root->left, key);  <span class="cm">// key is smaller, look left</span>
+    <span class="kw">return</span> <span class="fn">searchNode</span>(root->right, key);     <span class="cm">// key is larger, look right</span>
+}</pre>
+      </div>
+      <p><strong>Three outcomes at every node:</strong></p>
+      <ul>
+        <li><strong>root is NULL:</strong> We went past a leaf without finding it. Return 0 (not found).</li>
+        <li><strong>root->data == key:</strong> We found it! Return 1 (found).</li>
+        <li><strong>key is smaller or larger:</strong> Recurse in the correct direction. Each step eliminates half the tree.</li>
+      </ul>
+      <p>In <code>main()</code>, the return value (0 or 1) is checked with an if-statement to print "Element found" or "Element not found".</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🗑️ Section 4 — deleteNode() — 3 Cases</div>
+      <p>Deletion is the trickiest operation. There are <strong>three different situations</strong> depending on how many children the node to delete has. You must handle each differently.</p>
+      <div class="code-block">
+        <div class="code-label">minValueNode — helper to find smallest in subtree</div>
+        <pre><span class="ty">struct node</span>* <span class="fn">minValueNode</span>(<span class="ty">struct node</span>* node) {
+    <span class="ty">struct node</span>* current = node;
+    <span class="kw">while</span> (current->left != NULL)
+        current = current->left;  <span class="cm">// keep going left until no left child</span>
+    <span class="kw">return</span> current;              <span class="cm">// this is the leftmost (smallest) node</span>
+}</pre>
+      </div>
+      <div class="code-block">
+        <div class="code-label">deleteNode — all 3 cases handled</div>
+        <pre><span class="ty">struct node</span>* <span class="fn">deleteNode</span>(<span class="ty">struct node</span>* root, <span class="ty">int</span> key) {
+    <span class="kw">if</span> (root == NULL) <span class="kw">return</span> root; <span class="cm">// key not found, nothing to do</span>
+
+    <span class="cm">// Navigate to the node to delete (same as search)</span>
+    <span class="kw">if</span> (key &lt; root->data)
+        root->left  = <span class="fn">deleteNode</span>(root->left,  key);
+    <span class="kw">else if</span> (key &gt; root->data)
+        root->right = <span class="fn">deleteNode</span>(root->right, key);
+    <span class="kw">else</span> {
+        <span class="cm">// CASE 1: Node has NO children (leaf node)</span>
+        <span class="kw">if</span> (root->left == NULL &amp;&amp; root->right == NULL) {
+            <span class="fn">free</span>(root);
+            <span class="kw">return</span> NULL; <span class="cm">// just remove it</span>
+        }
+        <span class="cm">// CASE 2a: Node has only RIGHT child</span>
+        <span class="kw">else if</span> (root->left == NULL) {
+            <span class="ty">struct node</span>* temp = root->right;
+            <span class="fn">free</span>(root);
+            <span class="kw">return</span> temp; <span class="cm">// right child takes its place</span>
+        }
+        <span class="cm">// CASE 2b: Node has only LEFT child</span>
+        <span class="kw">else if</span> (root->right == NULL) {
+            <span class="ty">struct node</span>* temp = root->left;
+            <span class="fn">free</span>(root);
+            <span class="kw">return</span> temp; <span class="cm">// left child takes its place</span>
+        }
+        <span class="cm">// CASE 3: Node has TWO children — use inorder successor</span>
+        <span class="ty">struct node</span>* temp = <span class="fn">minValueNode</span>(root->right);
+        root->data  = temp->data;              <span class="cm">// copy successor's value here</span>
+        root->right = <span class="fn">deleteNode</span>(root->right, temp->data); <span class="cm">// delete the successor</span>
+    }
+    <span class="kw">return</span> root;
+}</pre>
+      </div>
+      <p><strong>Case 1 — Leaf node (no children):</strong> Simply call <code>free(root)</code> to release memory, and return <code>NULL</code> to the parent, which sets its pointer to NULL. The node just disappears.</p>
+      <p><strong>Case 2 — One child:</strong> We save a pointer to the one child that exists (<code>temp</code>), free the current node, and return <code>temp</code>. The parent's pointer now skips over the deleted node and points directly to the grandchild. It's like cutting someone out of a chain link.</p>
+      <p><strong>Case 3 — Two children (the tricky one):</strong> We can't just remove the node because two subtrees would be left hanging. Instead, we find the <strong>inorder successor</strong> — the smallest value in the right subtree (found by going all the way left in the right subtree using <code>minValueNode</code>). We copy that successor's value into the current node (effectively replacing it), then delete the successor from the right subtree. The successor always has at most one child (no left child), so its deletion is easy (Case 1 or 2).</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🚶 Section 5 — Recursive Traversals (Inorder, Preorder, Postorder)</div>
+      <p>Traversal means visiting every node in the tree in a specific order. There are three classic orders, and each is just a matter of <em>when you print the current node</em> relative to visiting left and right subtrees.</p>
+      <div class="code-block">
+        <div class="code-label">all three recursive traversals</div>
+        <pre><span class="cm">// INORDER: Left → Current → Right</span>
+<span class="kw">void</span> <span class="fn">inorder</span>(<span class="ty">struct node</span>* root) {
+    <span class="kw">if</span> (root == NULL) <span class="kw">return</span>; <span class="cm">// base case: empty tree/subtree</span>
+    <span class="fn">inorder</span>(root->left);       <span class="cm">// visit entire left subtree first</span>
+    cout &lt;&lt; root->data &lt;&lt; <span class="st">" "</span>; <span class="cm">// THEN print current node</span>
+    <span class="fn">inorder</span>(root->right);      <span class="cm">// THEN visit entire right subtree</span>
+}
+
+<span class="cm">// PREORDER: Current → Left → Right</span>
+<span class="kw">void</span> <span class="fn">preorder</span>(<span class="ty">struct node</span>* root) {
+    <span class="kw">if</span> (root == NULL) <span class="kw">return</span>;
+    cout &lt;&lt; root->data &lt;&lt; <span class="st">" "</span>; <span class="cm">// print FIRST</span>
+    <span class="fn">preorder</span>(root->left);
+    <span class="fn">preorder</span>(root->right);
+}
+
+<span class="cm">// POSTORDER: Left → Right → Current</span>
+<span class="kw">void</span> <span class="fn">postorder</span>(<span class="ty">struct node</span>* root) {
+    <span class="kw">if</span> (root == NULL) <span class="kw">return</span>;
+    <span class="fn">postorder</span>(root->left);
+    <span class="fn">postorder</span>(root->right);
+    cout &lt;&lt; root->data &lt;&lt; <span class="st">" "</span>; <span class="cm">// print LAST</span>
+}</pre>
+      </div>
+      <p><strong>Inorder (L → Root → R):</strong> For a BST, inorder traversal ALWAYS gives the values in sorted ascending order. This is because by the BST property, everything left is smaller (printed first), then current, then everything right (all larger). This is the most important traversal property.</p>
+      <p><strong>Preorder (Root → L → R):</strong> We print the current node before visiting children. This is useful for copying a tree — if you insert values in preorder sequence into a new BST, you recreate the exact same tree structure.</p>
+      <p><strong>Postorder (L → R → Root):</strong> We print the current node only after visiting both children. This is useful for deleting a tree — you delete children before the parent, so you never lose track of a subtree.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">📚 Section 6 — Non-Recursive Traversals (Using Stack)</div>
+      <p>The recursive traversals above work because function calls use something called the "call stack" internally. Non-recursive versions replace that with our own explicit <strong>Stack data structure</strong>. A stack works like a stack of plates — Last In, First Out (LIFO). The logic is the same, we just manually manage the stack.</p>
+      <div class="code-block">
+        <div class="code-label">non-recursive inorder — uses one stack</div>
+        <pre><span class="kw">void</span> <span class="fn">inorder1</span>(<span class="ty">struct node</span>* root) {
+    <span class="kw">if</span> (root == NULL) { cout &lt;&lt; <span class="st">"tree is empty"</span>; <span class="kw">return</span>; }
+    stack&lt;<span class="ty">node</span>*&gt; s;
+    <span class="ty">node</span>* curr = root;
+
+    <span class="kw">while</span> (curr != NULL || s.empty() == <span class="kw">false</span>) {
+        <span class="cm">// Go as far left as possible, pushing each node onto stack</span>
+        <span class="kw">while</span> (curr != NULL) {
+            s.push(curr);
+            curr = curr->left;
+        }
+        <span class="cm">// curr is now NULL — we've hit the leftmost node</span>
+        curr = s.top(); s.pop();       <span class="cm">// pop it, this is the next node to print</span>
+        cout &lt;&lt; curr->data &lt;&lt; <span class="st">" "</span>;   <span class="cm">// print it</span>
+        curr = curr->right;            <span class="cm">// now explore its right subtree</span>
+    }
+}</pre>
+      </div>
+      <p><strong>How the inorder stack works:</strong> We keep pushing nodes onto the stack as we go left, because we haven't visited them yet (we visit left subtree first). Once we can't go left anymore, we pop the top of the stack — that node is the next one in inorder sequence. We print it, then move to its right subtree and repeat the whole process.</p>
+      <div class="code-block">
+        <div class="code-label">non-recursive preorder — push right first, then left</div>
+        <pre><span class="kw">void</span> <span class="fn">preorder1</span>(<span class="ty">struct node</span>* root) {
+    <span class="kw">if</span> (root == NULL) { cout &lt;&lt; <span class="st">"The Tree is Empty"</span>; <span class="kw">return</span>; }
+    stack&lt;<span class="ty">node</span>*&gt; nodeStack;
+    nodeStack.push(root);
+
+    <span class="kw">while</span> (!nodeStack.empty()) {
+        <span class="ty">struct node</span>* temp = nodeStack.top(); nodeStack.pop();
+        cout &lt;&lt; temp->data &lt;&lt; <span class="st">" "</span>;  <span class="cm">// print immediately when popped</span>
+        <span class="kw">if</span> (temp->right) nodeStack.push(temp->right); <span class="cm">// push right FIRST</span>
+        <span class="kw">if</span> (temp->left)  nodeStack.push(temp->left);  <span class="cm">// push left SECOND (so left is on top)</span>
+    }
+}</pre>
+      </div>
+      <p><strong>Why push right before left?</strong> Stack is LIFO. We push right first so that left ends up on top. When we pop next, we get left — which is correct for preorder (Root → Left → Right). It's a simple trick to control the order of processing.</p>
+      <div class="code-block">
+        <div class="code-label">non-recursive postorder — uses TWO stacks</div>
+        <pre><span class="kw">void</span> <span class="fn">postorder1</span>(<span class="ty">struct node</span>* root) {
+    <span class="kw">if</span> (root == NULL) { cout &lt;&lt; <span class="st">"The Tree is Empty"</span>; <span class="kw">return</span>; }
+    stack&lt;<span class="ty">node</span>*&gt; s1, s2;
+    s1.push(root);
+
+    <span class="kw">while</span> (!s1.empty()) {
+        <span class="ty">node</span>* node = s1.top(); s1.pop();
+        s2.push(node);                  <span class="cm">// push to s2 instead of printing</span>
+        <span class="kw">if</span> (node->left)  s1.push(node->left);
+        <span class="kw">if</span> (node->right) s1.push(node->right);
+    }
+    <span class="cm">// Now s2 has nodes in reverse postorder — pop s2 to get correct order</span>
+    <span class="kw">while</span> (!s2.empty()) {
+        cout &lt;&lt; s2.top()->data &lt;&lt; <span class="st">" "</span>;
+        s2.pop();
+    }
+}</pre>
+      </div>
+      <p><strong>How the two-stack postorder works:</strong> Stack 1 does a modified preorder traversal (Root → Right → Left, which is the reverse of what we want). Instead of printing, it pushes each node into Stack 2. Stack 2 then holds nodes in reverse of (Root → Right → Left), which is exactly (Left → Right → Root) = postorder! When we finally print Stack 2, we get correct postorder.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🏠 Section 7 — Level Order Traversal (Using Queue)</div>
+      <p>Level order traversal visits nodes floor by floor — first the root (level 0), then all nodes at level 1, then level 2, etc. Instead of a Stack, this uses a <strong>Queue</strong> (First In, First Out — like a line at a ticket counter).</p>
+      <div class="code-block">
+        <div class="code-label">levelorder — BFS using a queue</div>
+        <pre><span class="kw">void</span> <span class="fn">levelorder</span>(<span class="ty">node</span>* root) {
+    <span class="kw">if</span> (root == NULL) <span class="kw">return</span>;
+    queue&lt;<span class="ty">node</span>*&gt; Q;
+    Q.push(root);   <span class="cm">// start with the root in the queue</span>
+
+    <span class="kw">while</span> (!Q.empty()) {
+        <span class="ty">node</span>* curr = Q.front(); Q.pop(); <span class="cm">// take the front node</span>
+        cout &lt;&lt; curr->data &lt;&lt; <span class="st">" "</span>;      <span class="cm">// print it</span>
+        <span class="kw">if</span> (curr->left)  Q.push(curr->left);  <span class="cm">// add its children to the back</span>
+        <span class="kw">if</span> (curr->right) Q.push(curr->right); <span class="cm">// of the queue for later</span>
+    }
+}</pre>
+      </div>
+      <p><strong>Why does a Queue give level order?</strong> We start by adding root to the queue. We process it (print it), and add its children to the back. We then process the children in the order they were added (left before right), and add their children. Since children of level 1 are added before level 2, and a queue processes in order, we naturally process level by level. This is also called <strong>Breadth-First Search (BFS)</strong>.</p>
+    </div>
+
+    <div class="key-box">
+      <div class="key-box-title">⚡ Key Concepts to Know for Viva</div>
+      <ul>
+        <li><strong>BST Rule:</strong> At every node — left subtree has smaller values, right subtree has larger values.</li>
+        <li><strong>Inorder of BST = Sorted ascending order.</strong> This is the #1 property.</li>
+        <li><strong>Delete Case 3</strong> copies the inorder successor's value and deletes the successor instead.</li>
+        <li><strong>Non-recursive uses Stack</strong> (LIFO). Level order uses <strong>Queue</strong> (FIFO).</li>
+        <li><strong>Preorder: push right first, then left</strong> (so left is on top, popped first).</li>
+        <li><strong>Postorder: uses 2 stacks</strong> — second stack reverses the traversal order.</li>
+      </ul>
+    </div>
+    <div class="viva-tip"><span class="icon">💡</span><span>If mam asks "what is the output of inorder traversal of a BST?" — answer confidently: <strong>sorted ascending order</strong>. Also know: BST search is O(log n) average, O(n) worst case (when tree is skewed like a linked list).</span></div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     P2 — TBT
+═══════════════════════════════════════════════════════════ -->
+<div class="practical c2" id="p2">
+  <div class="practical-header">
+    <span class="p-num">PRACTICAL 2</span>
+    <div>
+      <h2>Threaded Binary Tree (TBT)</h2>
+      <div class="file-tag">P2_TBT.cpp — Reusing NULL pointers as threads for traversal without a stack</div>
+    </div>
+  </div>
+  <div class="practical-body">
+
+    <div class="section">
+      <div class="section-title">🧵 Big Picture — What Problem Does TBT Solve?</div>
+      <p>In a normal binary tree with <strong>n</strong> nodes, there are <strong>n+1 NULL pointers</strong> (wasted memory). For example in a tree of 7 nodes, 8 pointers are NULL doing nothing. A Threaded Binary Tree says: <strong>why waste those NULLs? Let's reuse them to store useful information.</strong></p>
+      <p>In a TBT, whenever a node would normally have a NULL right pointer, that pointer instead <strong>points to the node's inorder successor</strong> (the next node in inorder sequence). When a node would have NULL left pointer, it points to the inorder predecessor. These reused pointers are called <strong>threads</strong>.</p>
+      <p>The benefit: you can do inorder traversal <strong>without recursion and without any stack</strong> — just follow the threads. This saves both memory (no stack) and time (O(1) to find next node).</p>
+      <p>But there's a problem: how do we know if a pointer is a real child link or a thread? We can't just follow it blindly. That's solved by adding two flag variables <code>lbit</code> and <code>rbit</code>.</p>
+      <div class="analogy-box"><strong>Analogy:</strong> Think of a running track. Instead of stopping and looking at a map (stack) every time you want to know where to go next, the track itself has arrows painted on it (threads) showing you the next point. Much faster!</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">📦 Section 1 — Node Structure with lbit/rbit</div>
+      <div class="code-block">
+        <div class="code-label">TBT node — two extra flag fields</div>
+        <pre><span class="kw">struct</span> <span class="ty">node</span> {
+    <span class="ty">int</span> data;
+    <span class="ty">node</span> *left, *right;
+    <span class="ty">int</span> lbit;   <span class="cm">// 1 = left points to real left CHILD, 0 = left is a THREAD</span>
+    <span class="ty">int</span> rbit;   <span class="cm">// 1 = right points to real right CHILD, 0 = right is a THREAD</span>
+};</pre>
+      </div>
+      <p>So when you see a node and want to follow its left pointer, you <strong>first check lbit</strong>. If lbit is 1 — great, it's a real child, go there. If lbit is 0 — it's a thread, meaning it points to the predecessor (used in recursive but not directly in non-recursive inorder). Same logic for rbit and the right pointer.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔲 Section 2 — createHead() — The Dummy Head Node</div>
+      <p>TBT uses a special <strong>dummy head node</strong> that acts as a boundary. The real tree hangs off the head's left pointer. The rightmost node's thread points back to the head. This makes traversal simple — we stop when we come back to the head.</p>
+      <div class="code-block">
+        <div class="code-label">createHead — building the sentinel node</div>
+        <pre><span class="ty">node</span>* <span class="fn">createHead</span>() {
+    <span class="ty">node</span>* head = <span class="kw">new</span> <span class="ty">node</span>;
+    head->data  = -<span class="nu">1</span>;    <span class="cm">// dummy value, never printed</span>
+    head->left  = head;   <span class="cm">// left points to itself (until we insert first node)</span>
+    head->right = head;   <span class="cm">// right points to itself</span>
+    head->lbit  = <span class="nu">0</span>;     <span class="cm">// lbit=0 means no real left child yet (thread to itself)</span>
+    head->rbit  = <span class="nu">1</span>;     <span class="cm">// rbit=1 means right IS a real link (to itself for now)</span>
+    <span class="kw">return</span> head;
+}</pre>
+      </div>
+      <p>Initially, both left and right of head point to itself. Once we start inserting nodes, the tree grows on the left side of head. The last node in inorder (rightmost) will have its right thread pointing back to head — this is how we know traversal is complete (when we arrive back at head, stop).</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">➕ Section 3 — insert() — Placing Node AND Setting Threads</div>
+      <p>Inserting into a TBT has two phases: first find the correct position (same as BST), then carefully set up the threads of the new node so it fits into the existing thread chain.</p>
+      <div class="code-block">
+        <div class="code-label">insert — thread setup after finding position</div>
+        <pre><span class="ty">node</span>* <span class="fn">insert</span>(<span class="ty">node</span>* head, <span class="ty">int</span> key) {
+    <span class="ty">node</span>* ptr    = head->left;  <span class="cm">// start from root</span>
+    <span class="ty">node</span>* parent = head;
+
+    <span class="cm">// Phase 1: Find the parent node where we'll attach the new node</span>
+    <span class="kw">while</span> (ptr != head) {
+        parent = ptr;
+        <span class="kw">if</span> (key &lt; ptr->data) {
+            <span class="kw">if</span> (ptr->lbit == <span class="nu">1</span>) ptr = ptr->left;  <span class="cm">// real child, keep going</span>
+            <span class="kw">else</span> <span class="kw">break</span>;                           <span class="cm">// thread, stop here</span>
+        } <span class="kw">else</span> {
+            <span class="kw">if</span> (ptr->rbit == <span class="nu">1</span>) ptr = ptr->right; <span class="cm">// real child, keep going</span>
+            <span class="kw">else</span> <span class="kw">break</span>;                           <span class="cm">// thread, stop here</span>
+        }
+    }
+
+    <span class="cm">// Phase 2: Create new node and set up its threads</span>
+    <span class="ty">node</span>* temp = <span class="kw">new</span> <span class="ty">node</span>;
+    temp->data = key;
+    temp->lbit = <span class="nu">0</span>;  <span class="cm">// new node has no real children, both are threads</span>
+    temp->rbit = <span class="nu">0</span>;
+
+    <span class="kw">if</span> (key &lt; parent->data) {
+        <span class="cm">// Inserting as LEFT child of parent</span>
+        temp->left  = parent->left;  <span class="cm">// new node's left thread → parent's old predecessor</span>
+        temp->right = parent;        <span class="cm">// new node's right thread → parent (its successor)</span>
+        parent->lbit = <span class="nu">1</span>;           <span class="cm">// parent now has a real left child</span>
+        parent->left = temp;
+    } <span class="kw">else</span> {
+        <span class="cm">// Inserting as RIGHT child of parent</span>
+        temp->left   = parent;        <span class="cm">// new node's left thread → parent (its predecessor)</span>
+        temp->right  = parent->right; <span class="cm">// new node's right thread → parent's old successor</span>
+        parent->rbit = <span class="nu">1</span>;            <span class="cm">// parent now has a real right child</span>
+        parent->right = temp;
+    }
+    <span class="kw">return</span> head;
+}</pre>
+      </div>
+      <p><strong>Understanding the thread assignment for LEFT child insertion:</strong> When new node becomes parent's left child, in inorder sequence it comes right before parent. So: new node's right thread = parent (its inorder successor). New node's left thread = parent's old left thread (whatever was before parent, is now also before new node's left subtree).</p>
+      <p><strong>For RIGHT child insertion:</strong> New node comes right after parent in inorder. So: new node's left thread = parent (predecessor). New node's right thread = parent's old right thread (parent's old successor is now new node's successor).</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔗 Section 4 — inorderSuccessor() — The Heart of TBT</div>
+      <p>This function finds the next node to visit in inorder sequence. This is what makes TBT traversal possible without a stack.</p>
+      <div class="code-block">
+        <div class="code-label">inorderSuccessor — O(1) average using threads</div>
+        <pre><span class="ty">node</span>* <span class="fn">inorderSuccessor</span>(<span class="ty">node</span>* ptr) {
+    <span class="cm">// If rbit is 0, right pointer is a THREAD directly to the successor</span>
+    <span class="kw">if</span> (ptr->rbit == <span class="nu">0</span>) <span class="kw">return</span> ptr->right;
+
+    <span class="cm">// If rbit is 1, right is a real child — go right, then all the way left</span>
+    ptr = ptr->right;
+    <span class="kw">while</span> (ptr->lbit == <span class="nu">1</span>) ptr = ptr->left;
+    <span class="kw">return</span> ptr;
+}</pre>
+      </div>
+      <p><strong>Two situations:</strong></p>
+      <ul>
+        <li><strong>rbit == 0 (thread):</strong> The right pointer IS the thread to the inorder successor. Just return it directly. O(1) — super fast!</li>
+        <li><strong>rbit == 1 (real right child):</strong> The successor is the leftmost node in the right subtree. Go right once, then keep going left until you can't. This is exactly how we find the minimum in a subtree.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🚶 Section 5 — inorderNonRecursive() — No Stack, Just Threads</div>
+      <p>This is the whole payoff of building a TBT — inorder traversal without any stack:</p>
+      <div class="code-block">
+        <div class="code-label">inorderNonRecursive — the power of TBT</div>
+        <pre><span class="kw">void</span> <span class="fn">inorderNonRecursive</span>(<span class="ty">node</span>* head) {
+    <span class="kw">if</span> (head->lbit == <span class="nu">0</span>) { cout &lt;&lt; <span class="st">"Tree is empty"</span>; <span class="kw">return</span>; }
+
+    <span class="ty">node</span>* cur = head->left;
+    <span class="kw">while</span> (cur->lbit == <span class="nu">1</span>) cur = cur->left; <span class="cm">// go to leftmost node (first in inorder)</span>
+
+    <span class="kw">while</span> (cur != head) {           <span class="cm">// stop when we come back to head</span>
+        cout &lt;&lt; cur->data &lt;&lt; <span class="st">" "</span>;  <span class="cm">// print current</span>
+        cur = <span class="fn">inorderSuccessor</span>(cur); <span class="cm">// follow thread or go right-then-left</span>
+    }
+}</pre>
+      </div>
+      <p><strong>Step-by-step:</strong> Start from the leftmost node of the tree (it's first in inorder). Print it. Call <code>inorderSuccessor</code> to get the next node. Print that. Keep going until we arrive back at the head node (which signals we've processed everything). Simple and elegant — no stack needed at all!</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔁 Section 6 — preorderNonRecursive() — Using Threads Cleverly</div>
+      <div class="code-block">
+        <div class="code-label">preorderNonRecursive</div>
+        <pre><span class="kw">void</span> <span class="fn">preorderNonRecursive</span>(<span class="ty">node</span>* head) {
+    <span class="kw">if</span> (head->lbit == <span class="nu">0</span>) { cout &lt;&lt; <span class="st">"Tree is empty"</span>; <span class="kw">return</span>; }
+    <span class="ty">node</span>* cur = head->left;  <span class="cm">// start at root</span>
+
+    <span class="kw">while</span> (cur != head) {
+        cout &lt;&lt; cur->data &lt;&lt; <span class="st">" "</span>;   <span class="cm">// print current first (preorder)</span>
+        <span class="kw">if</span> (cur->lbit == <span class="nu">1</span>)          <span class="cm">// if real left child exists, go left</span>
+            cur = cur->left;
+        <span class="kw">else if</span> (cur->rbit == <span class="nu">1</span>)     <span class="cm">// no left child, but real right child exists</span>
+            cur = cur->right;
+        <span class="kw">else</span> {                        <span class="cm">// both are threads — backtrack via right threads</span>
+            <span class="kw">while</span> (cur != head &amp;&amp; cur->rbit == <span class="nu">0</span>)
+                cur = cur->right;     <span class="cm">// follow right threads until a real right link</span>
+            cur = cur->right;         <span class="cm">// now go to that real right child</span>
+        }
+    }
+}</pre>
+      </div>
+      <p>In preorder, after printing a node we go left if possible, else right if possible, else we follow right threads (backtracking) until we find a real right child to visit. The threads serve as "return paths" back up the tree.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔁 Section 7 — Recursive Traversals in TBT</div>
+      <p>The recursive versions work like BST but must check <code>lbit/rbit</code> before recursing, since blindly following a thread would loop forever.</p>
+      <div class="code-block">
+        <div class="code-label">recursive traversals — check bits before recursing</div>
+        <pre><span class="kw">void</span> <span class="fn">inorderRecursive</span>(<span class="ty">node</span>* root) {
+    <span class="kw">if</span> (root == NULL) <span class="kw">return</span>;
+    <span class="kw">if</span> (root->lbit == <span class="nu">1</span>) <span class="fn">inorderRecursive</span>(root->left);  <span class="cm">// only recurse if REAL child</span>
+    cout &lt;&lt; root->data &lt;&lt; <span class="st">" "</span>;
+    <span class="kw">if</span> (root->rbit == <span class="nu">1</span>) <span class="fn">inorderRecursive</span>(root->right); <span class="cm">// only recurse if REAL child</span>
+}
+<span class="cm">// Preorder and Postorder follow same pattern with bit checks</span></pre>
+      </div>
+      <p>If we didn't check the bits, recursing on a thread pointer would take us to an ancestor or head node and create an infinite loop.</p>
+    </div>
+
+    <div class="key-box">
+      <div class="key-box-title">⚡ Key Concepts for Viva</div>
+      <ul>
+        <li><strong>Thread:</strong> A NULL pointer reused to point to inorder predecessor (left) or successor (right).</li>
+        <li><strong>lbit=0 / rbit=0:</strong> pointer is a thread. <strong>lbit=1 / rbit=1:</strong> pointer is a real child.</li>
+        <li><strong>Head node:</strong> Dummy sentinel — tree hangs from head->left. Last node's thread points back to head.</li>
+        <li><strong>Inorder successor:</strong> If rbit=0, follow thread directly. If rbit=1, go right then keep going left.</li>
+        <li><strong>Main advantage:</strong> Inorder traversal with no stack and no recursion — saves O(n) stack memory.</li>
+        <li><strong>Difference from BST:</strong> TBT node has lbit and rbit fields. Traversal uses threads instead of stack.</li>
+      </ul>
+    </div>
+    <div class="viva-tip"><span class="icon">💡</span><span>Key answer for "Why TBT over BST?": <strong>In BST non-recursive inorder, we need O(n) stack space. In TBT, the threads replace the stack — inorder traversal uses O(1) extra space.</strong> That's the whole point.</span></div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     P3 — AVL
+═══════════════════════════════════════════════════════════ -->
+<div class="practical c3" id="p3">
+  <div class="practical-header">
+    <span class="p-num">PRACTICAL 3</span>
+    <div>
+      <h2>AVL Tree (Self-Balancing BST)</h2>
+      <div class="file-tag">P3_AVL.cpp — Height-balanced BST with automatic rotations on insert</div>
+    </div>
+  </div>
+  <div class="practical-body">
+
+    <div class="section">
+      <div class="section-title">⚖️ Big Picture — Why AVL? What's Wrong with BST?</div>
+      <p>BST works great when data is inserted in random order. But if you insert data in sorted order (1, 2, 3, 4, 5...), the BST becomes a straight line — every node has only a right child. This is called a <strong>skewed tree</strong>, and searching it becomes O(n) — no better than a linked list.</p>
+      <p>An AVL tree (named after inventors Adelson-Velsky and Landis) solves this by ensuring the tree stays <strong>balanced at all times</strong>. It does this by checking the <strong>balance factor</strong> after every insert and performing <strong>rotations</strong> to fix any imbalance.</p>
+      <p><strong>Balance Factor of a node = height(left subtree) − height(right subtree).</strong> For an AVL tree, this must always be -1, 0, or +1 for every single node. If it ever becomes -2 or +2, we rotate to fix it.</p>
+      <div class="analogy-box"><strong>Analogy:</strong> A BST is like a stack of pancakes you place randomly — it can topple. An AVL tree is like a professional pancake stack that automatically rebalances itself whenever it gets lopsided. The height is always O(log n).</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">📦 Section 1 — Node Structure + height() + getBalance()</div>
+      <div class="code-block">
+        <div class="code-label">AVL Node — height field is the key addition</div>
+        <pre><span class="kw">struct</span> <span class="ty">Node</span> {
+    <span class="ty">int</span> data;
+    <span class="ty">Node</span> *left, *right;
+    <span class="ty">int</span> height;   <span class="cm">// height of this node's subtree — AVL's extra info</span>
+};
+
+<span class="ty">int</span> <span class="fn">height</span>(<span class="ty">Node</span>* n) {
+    <span class="kw">if</span> (n == NULL) <span class="kw">return</span> <span class="nu">0</span>;  <span class="cm">// NULL has height 0</span>
+    <span class="kw">return</span> n->height;
+}
+
+<span class="ty">int</span> <span class="fn">getBalance</span>(<span class="ty">Node</span>* n) {
+    <span class="kw">if</span> (n == NULL) <span class="kw">return</span> <span class="nu">0</span>;
+    <span class="kw">return</span> <span class="fn">height</span>(n->left) - <span class="fn">height</span>(n->right);
+}
+
+<span class="ty">Node</span>* <span class="fn">newNode</span>(<span class="ty">int</span> data) {
+    <span class="ty">Node</span>* node = <span class="kw">new</span> <span class="ty">Node</span>();
+    node->data   = data;
+    node->left   = node->right = NULL;
+    node->height = <span class="nu">1</span>;  <span class="cm">// new leaf has height 1</span>
+    <span class="kw">return</span> node;
+}</pre>
+      </div>
+      <p>The <code>height</code> field stores how tall the subtree rooted at this node is. A leaf has height 1. An empty tree (NULL) has height 0. The <code>height()</code> function safely handles NULL so we don't crash when checking an empty subtree. <code>getBalance()</code> subtracts right height from left height — positive means left-heavy, negative means right-heavy, zero means balanced.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔄 Section 2 — The 4 Rotation Cases</div>
+      <p>Rotations rearrange nodes to restore balance while preserving BST ordering. There are two basic rotations (left and right), and two combined rotations (left-right and right-left). The rotation needed depends on <em>where</em> the imbalance occurred.</p>
+
+      <p><strong>RIGHT ROTATE (fixes LL case):</strong> The left subtree is too heavy and the new node was inserted into the LEFT side of the left child (Left-Left situation).</p>
+      <div class="code-block">
+        <div class="code-label">rightRotate — y is the unbalanced node, x becomes new root</div>
+        <pre><span class="ty">Node</span>* <span class="fn">rightRotate</span>(<span class="ty">Node</span>* y) {
+    <span class="ty">Node</span>* x  = y->left;   <span class="cm">// x is y's left child — will become the new root</span>
+    <span class="ty">Node</span>* T2 = x->right;  <span class="cm">// T2 is x's right subtree — will move to y's left</span>
+
+    <span class="cm">// Perform rotation</span>
+    x->right = y;   <span class="cm">// x becomes parent, y moves to x's right</span>
+    y->left  = T2;  <span class="cm">// T2 (was between x and y) now attaches to y's left</span>
+
+    <span class="cm">// Update heights — y first (it's now lower), then x (it's now higher)</span>
+    y->height = max(<span class="fn">height</span>(y->left), <span class="fn">height</span>(y->right)) + <span class="nu">1</span>;
+    x->height = max(<span class="fn">height</span>(x->left), <span class="fn">height</span>(x->right)) + <span class="nu">1</span>;
+
+    <span class="kw">return</span> x; <span class="cm">// x is the new root of this subtree</span>
+}</pre>
+      </div>
+      <p><strong>Why T2 moves to y's left:</strong> T2 was x's right subtree. All values in T2 are greater than x but less than y (since x &lt; T2 &lt; y by BST property). After rotating, y is to the right of x, so T2 (which is between them in value) correctly attaches as y's left child. BST ordering is perfectly maintained.</p>
+
+      <p><strong>LEFT ROTATE (fixes RR case):</strong> Mirror image of right rotate — the right subtree is too heavy.</p>
+      <div class="code-block">
+        <div class="code-label">leftRotate — x is the unbalanced node, y becomes new root</div>
+        <pre><span class="ty">Node</span>* <span class="fn">leftRotate</span>(<span class="ty">Node</span>* x) {
+    <span class="ty">Node</span>* y  = x->right;  <span class="cm">// y is x's right child — becomes new root</span>
+    <span class="ty">Node</span>* T2 = y->left;   <span class="cm">// T2 moves to x's right</span>
+
+    y->left  = x;   <span class="cm">// x goes to y's left</span>
+    x->right = T2;  <span class="cm">// T2 attaches to x's right</span>
+
+    x->height = max(<span class="fn">height</span>(x->left), <span class="fn">height</span>(x->right)) + <span class="nu">1</span>;
+    y->height = max(<span class="fn">height</span>(y->left), <span class="fn">height</span>(y->right)) + <span class="nu">1</span>;
+
+    <span class="kw">return</span> y;
+}</pre>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">➕ Section 3 — insert() — BST Insert + Rebalancing</div>
+      <p>AVL insert = BST insert + update height + check balance + rotate if needed. The rotation logic is the core of AVL trees.</p>
+      <div class="code-block">
+        <div class="code-label">insert — the complete AVL insert with all 4 cases</div>
+        <pre><span class="ty">Node</span>* <span class="fn">insert</span>(<span class="ty">Node</span>* node, <span class="ty">int</span> key) {
+    <span class="cm">// Step 1: Standard BST insert</span>
+    <span class="kw">if</span> (node == NULL) <span class="kw">return</span> <span class="fn">newNode</span>(key);
+    <span class="kw">if</span> (key &lt; node->data)      node->left  = <span class="fn">insert</span>(node->left,  key);
+    <span class="kw">else if</span> (key &gt; node->data) node->right = <span class="fn">insert</span>(node->right, key);
+    <span class="kw">else return</span> node; <span class="cm">// duplicate keys not allowed</span>
+
+    <span class="cm">// Step 2: Update height of current node (after insertion below)</span>
+    node->height = <span class="nu">1</span> + max(<span class="fn">height</span>(node->left), <span class="fn">height</span>(node->right));
+
+    <span class="cm">// Step 3: Get balance factor to check if unbalanced</span>
+    <span class="ty">int</span> balance = <span class="fn">getBalance</span>(node);
+
+    <span class="cm">// Case 1: LL — left heavy AND new key went left of left child</span>
+    <span class="kw">if</span> (balance &gt; <span class="nu">1</span> &amp;&amp; key &lt; node->left->data)
+        <span class="kw">return</span> <span class="fn">rightRotate</span>(node);
+
+    <span class="cm">// Case 2: RR — right heavy AND new key went right of right child</span>
+    <span class="kw">if</span> (balance &lt; -<span class="nu">1</span> &amp;&amp; key &gt; node->right->data)
+        <span class="kw">return</span> <span class="fn">leftRotate</span>(node);
+
+    <span class="cm">// Case 3: LR — left heavy BUT new key went right of left child</span>
+    <span class="kw">if</span> (balance &gt; <span class="nu">1</span> &amp;&amp; key &gt; node->left->data) {
+        node->left = <span class="fn">leftRotate</span>(node->left);  <span class="cm">// first left rotate the left child</span>
+        <span class="kw">return</span> <span class="fn">rightRotate</span>(node);             <span class="cm">// then right rotate current node</span>
+    }
+
+    <span class="cm">// Case 4: RL — right heavy BUT new key went left of right child</span>
+    <span class="kw">if</span> (balance &lt; -<span class="nu">1</span> &amp;&amp; key &lt; node->right->data) {
+        node->right = <span class="fn">rightRotate</span>(node->right); <span class="cm">// first right rotate the right child</span>
+        <span class="kw">return</span> <span class="fn">leftRotate</span>(node);               <span class="cm">// then left rotate current node</span>
+    }
+
+    <span class="kw">return</span> node; <span class="cm">// no imbalance, return unchanged</span>
+}</pre>
+      </div>
+      <p><strong>Understanding the 4 cases:</strong></p>
+      <ul>
+        <li><strong>LL Case (balance &gt; 1 and key &lt; left child):</strong> Tree is left-heavy AND the new node went to the left of the left child — so the left side got even heavier on its own left. Single right rotate fixes this by pulling the left child up as the new root.</li>
+        <li><strong>RR Case (balance &lt; -1 and key &gt; right child):</strong> Mirror of LL. Tree is right-heavy AND new node went further right. Single left rotate fixes it.</li>
+        <li><strong>LR Case (balance &gt; 1 but key &gt; left child):</strong> Tree is left-heavy but the new node is tucked into the right side of the left subtree — creating a "zig-zag". One rotation can't fix a zig-zag. So we first left-rotate the left child (to convert zig-zag into straight LL), then right-rotate the root.</li>
+        <li><strong>RL Case (balance &lt; -1 but key &lt; right child):</strong> Mirror of LR. Right-rotate the right child first, then left-rotate the root.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🚶 Section 4 — All 6 Traversals + main()</div>
+      <p>The code includes all 6 traversals (recursive and non-recursive inorder, preorder, postorder) — identical in logic to BST. The <code>main()</code> function is hardcoded to insert 7 values (50, 30, 70, 20, 40, 60, 80) and immediately print all 6 traversal results. There's no menu — just run and see output.</p>
+      <p>The non-recursive traversals use the exact same stack approach as BST. The AVL tree guarantees that even in worst case the tree height is O(log n), so these traversals are always efficient.</p>
+    </div>
+
+    <div class="key-box">
+      <div class="key-box-title">⚡ Key Concepts for Viva</div>
+      <ul>
+        <li><strong>Balance Factor = height(left) − height(right).</strong> Must stay in {-1, 0, +1}.</li>
+        <li><strong>LL → single Right Rotate. RR → single Left Rotate.</strong> (One rotation for straight imbalance.)</li>
+        <li><strong>LR → Left Rotate child + Right Rotate root. RL → Right Rotate child + Left Rotate root.</strong> (Two rotations for zig-zag imbalance.)</li>
+        <li><strong>Guaranteed O(log n)</strong> for insert, delete, search — unlike BST which can degrade to O(n).</li>
+        <li><strong>Extra field vs BST:</strong> AVL node has a <code>height</code> field. BST doesn't.</li>
+        <li>Heights must be updated <strong>bottom-up</strong> after rotation — y first, then x (y is now lower).</li>
+      </ul>
+    </div>
+    <div class="viva-tip"><span class="icon">💡</span><span>Memory trick: <strong>"LL gets Right, RR gets Left"</strong> — the rotation is always in the opposite direction of where the heaviness is. And for zig-zag (LR/RL) — always two rotations, straighten first then rotate.</span></div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     P4 — KRUSKAL'S
+═══════════════════════════════════════════════════════════ -->
+<div class="practical c4" id="p4k">
+  <div class="practical-header">
+    <span class="p-num">PRACTICAL 4A</span>
+    <div>
+      <h2>Kruskal's Algorithm (MST)</h2>
+      <div class="file-tag">P4_Kruskals.cpp — Greedy edge selection with Union-Find cycle detection</div>
+    </div>
+  </div>
+  <div class="practical-body">
+
+    <div class="section">
+      <div class="section-title">🌐 Big Picture — What is MST and Kruskal's?</div>
+      <p>A <strong>Minimum Spanning Tree (MST)</strong> connects all vertices of a weighted graph with the minimum possible total edge weight, and with no cycles. Think of it as: you have 5 cities, and you want to lay telephone cables connecting them all, but use the minimum amount of cable possible.</p>
+      <p><strong>Kruskal's Algorithm</strong> is a <em>greedy</em> approach — it always makes the locally best choice (cheapest available edge). The steps are:</p>
+      <ol>
+        <li>Sort all edges by their weight (cheapest first).</li>
+        <li>Go through the sorted edges one by one.</li>
+        <li>Add an edge to the MST <strong>only if it doesn't form a cycle</strong>.</li>
+        <li>Stop when you have V-1 edges (a spanning tree of V vertices needs exactly V-1 edges).</li>
+      </ol>
+      <p>The key challenge: how do you quickly detect if adding an edge creates a cycle? That's where <strong>Union-Find (Disjoint Set Union)</strong> comes in.</p>
+      <div class="analogy-box"><strong>Analogy:</strong> Imagine you're connecting islands with bridges. You have a list of all possible bridges sorted by cost. You build the cheapest bridge first, then the next cheapest — but you skip any bridge that would connect two islands already connected (that would waste money on a redundant path). Stop when all islands are connected.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">📦 Section 1 — Edge Structure + Global Arrays</div>
+      <div class="code-block">
+        <div class="code-label">edge struct and global arrays</div>
+        <pre><span class="kw">struct</span> <span class="ty">Edge</span> {
+    <span class="ty">int</span> u, v, weight;  <span class="cm">// edge from vertex u to vertex v with this weight</span>
+};
+
+<span class="ty">int</span> parent[MAX_E];   <span class="cm">// parent[i] = the representative/root of i's group</span>
+<span class="ty">int</span> rankArr[MAX_E];  <span class="cm">// rankArr[i] = approximate depth of i's group tree</span></pre>
+      </div>
+      <p>Each edge is just three numbers: the two vertices it connects and its weight. The <code>parent</code> and <code>rankArr</code> arrays are for Union-Find — they track which vertices are in the same "connected group".</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔗 Section 2 — Union-Find: find() and unite()</div>
+      <p>Union-Find is a data structure that efficiently answers: <strong>"Are these two vertices already connected?"</strong> and <strong>"Connect these two groups together."</strong> Every vertex belongs to a group identified by a <em>root/representative</em>.</p>
+      <div class="code-block">
+        <div class="code-label">find() — with path compression</div>
+        <pre><span class="ty">int</span> <span class="fn">find</span>(<span class="ty">int</span> x) {
+    <span class="kw">if</span> (parent[x] != x)
+        parent[x] = <span class="fn">find</span>(parent[x]);  <span class="cm">// path compression: make x point directly to root</span>
+    <span class="kw">return</span> parent[x];                  <span class="cm">// return the root of x's group</span>
+}</pre>
+      </div>
+      <p><strong>How find() works:</strong> Each vertex has a parent. The root of a group has itself as its parent (<code>parent[x] == x</code>). To find which group a vertex belongs to, we follow parent pointers until we reach the root. <strong>Path compression</strong> is the optimization: after finding the root, we make every vertex along the path point directly to the root. This flattens the tree so future finds are O(1).</p>
+      <div class="code-block">
+        <div class="code-label">unite() — with union by rank</div>
+        <pre><span class="kw">void</span> <span class="fn">unite</span>(<span class="ty">int</span> x, <span class="ty">int</span> y) {
+    <span class="ty">int</span> px = <span class="fn">find</span>(x);  <span class="cm">// find root of x's group</span>
+    <span class="ty">int</span> py = <span class="fn">find</span>(y);  <span class="cm">// find root of y's group</span>
+    <span class="kw">if</span> (rankArr[px] &lt; rankArr[py]) swap(px, py); <span class="cm">// make px the taller one</span>
+    parent[py] = px;   <span class="cm">// attach shorter group under taller group's root</span>
+    <span class="kw">if</span> (rankArr[px] == rankArr[py]) rankArr[px]++;  <span class="cm">// if same height, combined is taller</span>
+}</pre>
+      </div>
+      <p><strong>How unite() works:</strong> We find the roots of both groups. We merge them by making one root the parent of the other. <strong>Union by rank</strong> always attaches the shorter group's tree under the taller group's root — this keeps the combined tree shallow, making future finds fast.</p>
+      <p><strong>Cycle detection:</strong> If <code>find(u) == find(v)</code>, then u and v are already in the same group — they're already connected, so adding this edge would create a cycle. We skip it. If <code>find(u) != find(v)</code>, they're in different groups — safe to add this edge and then unite the groups.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">⚙️ Section 3 — main() — The Full Algorithm</div>
+      <div class="code-block">
+        <div class="code-label">Kruskal's full main() logic</div>
+        <pre><span class="ty">int</span> V, E;
+cin &gt;&gt; V &gt;&gt; E;  <span class="cm">// read number of vertices and edges</span>
+
+<span class="cm">// Read all edges</span>
+<span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; E; i++)
+    cin &gt;&gt; edges[i].u &gt;&gt; edges[i].v &gt;&gt; edges[i].weight;
+
+<span class="cm">// Step 1: Sort edges by weight (cheapest first)</span>
+<span class="fn">sort</span>(edges, edges + E, cmp);  <span class="cm">// cmp: return a.weight &lt; b.weight</span>
+
+<span class="cm">// Step 2: Initialize Union-Find — every vertex is its own group</span>
+<span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; V; i++) { parent[i] = i; rankArr[i] = <span class="nu">0</span>; }
+
+<span class="ty">int</span> total = <span class="nu">0</span>, count = <span class="nu">0</span>;
+
+<span class="cm">// Step 3: Go through sorted edges, greedily add if no cycle</span>
+<span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; E &amp;&amp; count &lt; V-<span class="nu">1</span>; i++) {
+    <span class="ty">int</span> u = edges[i].u, v = edges[i].v;
+    <span class="kw">if</span> (<span class="fn">find</span>(u) != <span class="fn">find</span>(v)) {       <span class="cm">// different groups — no cycle, add it!</span>
+        cout &lt;&lt; u &lt;&lt; <span class="st">" - "</span> &lt;&lt; v &lt;&lt; <span class="st">" : "</span> &lt;&lt; edges[i].weight &lt;&lt; endl;
+        total += edges[i].weight;
+        <span class="fn">unite</span>(u, v);                  <span class="cm">// merge the two groups</span>
+        count++;                       <span class="cm">// one more MST edge added</span>
+    }
+    <span class="cm">// if find(u)==find(v): skip — would create cycle</span>
+}
+cout &lt;&lt; <span class="st">"Total Cost of MST = "</span> &lt;&lt; total;</pre>
+      </div>
+      <p>We loop through edges (already sorted). For each edge (u, v): call <code>find(u)</code> and <code>find(v)</code>. If they return different roots, u and v are in different components — this edge safely connects two disconnected parts. We add it to MST, add its weight to total, and call <code>unite(u, v)</code> to merge their groups. We count how many MST edges we've added and stop when we have V-1 (spanning tree is complete). The loop condition <code>count &lt; V-1</code> ensures we stop even before checking all edges if we're done.</p>
+    </div>
+
+    <div class="key-box">
+      <div class="key-box-title">⚡ Key Concepts for Viva</div>
+      <ul>
+        <li><strong>MST:</strong> Connects all V vertices with V-1 edges and minimum total weight, no cycles.</li>
+        <li><strong>Greedy:</strong> Always picks cheapest available edge — this works because adding cheapest non-cycle edge is always optimal.</li>
+        <li><strong>Cycle detection:</strong> find(u) == find(v) means same component, skip. find(u) != find(v) means safe to add.</li>
+        <li><strong>Path compression in find():</strong> Flattens the group tree — makes future finds nearly O(1).</li>
+        <li><strong>Union by rank in unite():</strong> Keeps group trees shallow by attaching shorter under taller.</li>
+        <li><strong>Time complexity: O(E log E)</strong> — sorting is the bottleneck.</li>
+      </ul>
+    </div>
+    <div class="viva-tip"><span class="icon">💡</span><span>If asked to trace: list edges sorted by weight, go one by one, check if u and v are in same group (draw small parent arrays to show this), add those that aren't. The total V-1 edges are your MST.</span></div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     P4 — PRIM'S
+═══════════════════════════════════════════════════════════ -->
+<div class="practical c4" id="p4p">
+  <div class="practical-header">
+    <span class="p-num">PRACTICAL 4B</span>
+    <div>
+      <h2>Prim's Algorithm (MST)</h2>
+      <div class="file-tag">P4_Prims.cpp — Vertex-by-vertex MST growth using adjacency matrix</div>
+    </div>
+  </div>
+  <div class="practical-body">
+
+    <div class="section">
+      <div class="section-title">🌱 Big Picture — Prim's vs Kruskal's Approach</div>
+      <p>Prim's also finds the MST, but using a completely different strategy from Kruskal's. Instead of sorting all edges globally, <strong>Prim's grows the MST one vertex at a time starting from a chosen vertex</strong>.</p>
+      <p>At each step, Prim's looks at all edges that connect a vertex already IN the MST to a vertex NOT yet in the MST, and picks the cheapest one. That vertex gets added to the MST. Repeat until all vertices are included.</p>
+      <p>This is like an <strong>infection spreading</strong>: start at one city, always spread to the nearest uninfected city first. After V-1 steps, all cities are "infected" (in the MST).</p>
+      <div class="analogy-box"><strong>Kruskal's vs Prim's:</strong> Kruskal's looks at the entire edge list and picks globally. Prim's only looks at edges crossing the boundary between "included" and "not included" vertices. For dense graphs (many edges), Prim's avoids sorting millions of edges.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">📦 Section 1 — Graph Stored as Adjacency Matrix</div>
+      <div class="code-block">
+        <div class="code-label">reading the graph into a 2D matrix</div>
+        <pre><span class="ty">int</span> G[MAX_V][MAX_V];  <span class="cm">// G[i][j] = weight of edge between vertex i and j</span>
+
+<span class="cm">// Initialize all entries to INF (meaning: no edge exists)</span>
+<span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; V; i++)
+    <span class="kw">for</span> (<span class="ty">int</span> j = <span class="nu">0</span>; j &lt; V; j++)
+        G[i][j] = INF;  <span class="cm">// INF = 999999 (a very large number = no connection)</span>
+
+<span class="cm">// User enters weight for each pair. 0 means no edge.</span>
+<span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; V; i++) {
+    <span class="kw">for</span> (<span class="ty">int</span> j = i; j &lt; V; j++) {  <span class="cm">// j starts from i to avoid duplicate input</span>
+        <span class="kw">if</span> (i == j) <span class="kw">continue</span>;     <span class="cm">// no self loops</span>
+        <span class="ty">int</span> w;
+        cin &gt;&gt; w;
+        <span class="kw">if</span> (w == <span class="nu">0</span>) w = INF;      <span class="cm">// 0 input = no edge = infinity</span>
+        G[i][j] = G[j][i] = w;   <span class="cm">// undirected: set both directions</span>
+    }
+}</pre>
+      </div>
+      <p>An <strong>adjacency matrix</strong> is a V×V table where <code>G[i][j]</code> stores the weight of the edge between vertex i and vertex j. If there's no direct edge, we store INF (a very large number representing infinity). The graph is undirected so we set both <code>G[i][j]</code> and <code>G[j][i]</code> to the same weight (the matrix is symmetric).</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">⚙️ Section 2 — The Algorithm (Main Loop)</div>
+      <div class="code-block">
+        <div class="code-label">Prim's main algorithm</div>
+        <pre><span class="ty">int</span> selected[MAX_V] = {<span class="nu">0</span>};  <span class="cm">// selected[i]=0: not in MST yet, =1: in MST</span>
+selected[<span class="nu">0</span>] = <span class="nu">1</span>;              <span class="cm">// start from vertex 0 (arbitrary choice)</span>
+<span class="ty">int</span> no_edge = <span class="nu">0</span>, total_cost = <span class="nu">0</span>;
+
+<span class="kw">while</span> (no_edge &lt; V - <span class="nu">1</span>) {  <span class="cm">// repeat until we have V-1 MST edges</span>
+    <span class="ty">int</span> min_weight = INF, u = -<span class="nu">1</span>, v = -<span class="nu">1</span>;
+
+    <span class="cm">// Search ALL possible crossing edges: selected → not selected</span>
+    <span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; V; i++) {
+        <span class="kw">if</span> (selected[i]) {           <span class="cm">// i is IN the MST</span>
+            <span class="kw">for</span> (<span class="ty">int</span> j = <span class="nu">0</span>; j &lt; V; j++) {
+                <span class="kw">if</span> (!selected[j] &amp;&amp; G[i][j] &lt; min_weight) { <span class="cm">// j is NOT in MST</span>
+                    min_weight = G[i][j];  <span class="cm">// found cheaper crossing edge</span>
+                    u = i; v = j;          <span class="cm">// record which edge it is</span>
+                }
+            }
+        }
+    }
+
+    <span class="kw">if</span> (u != -<span class="nu">1</span>) {  <span class="cm">// if a valid crossing edge was found</span>
+        cout &lt;&lt; u &lt;&lt; <span class="st">" - "</span> &lt;&lt; v &lt;&lt; <span class="st">" : "</span> &lt;&lt; min_weight &lt;&lt; endl;
+        total_cost += min_weight;
+        selected[v] = <span class="nu">1</span>;  <span class="cm">// add vertex v to MST</span>
+        no_edge++;
+    }
+}</pre>
+      </div>
+      <p><strong>What happens each iteration:</strong> We scan all pairs (i, j) where i is selected (in MST) and j is not selected (not yet in MST). Among all such crossing edges, we find the one with the minimum weight — stored as (u, v) with weight min_weight. We print this edge, add its weight to total cost, mark vertex v as selected (it's now in the MST), and increment the edge count. We repeat this V-1 times.</p>
+      <p><strong>Why this gives the MST:</strong> At every step, the cheapest edge crossing the boundary from the current MST set to the outside is provably safe to add (this is the "cut property" of MSTs). Since we always pick the minimum crossing edge, we get the globally minimum spanning tree.</p>
+    </div>
+
+    <div class="key-box">
+      <div class="key-box-title">⚡ Kruskal's vs Prim's — Side by Side</div>
+      <ul>
+        <li><strong>Kruskal's:</strong> Works on edge list. Sort all edges first. Uses Union-Find. Better for sparse graphs.</li>
+        <li><strong>Prim's:</strong> Works on adjacency matrix. Grows from one vertex. Uses selected[] array. Better for dense graphs.</li>
+        <li><strong>Both:</strong> Produce an MST with V-1 edges and minimum total weight.</li>
+        <li><strong>Prim's time: O(V²)</strong> with adjacency matrix (two nested loops, run V-1 times).</li>
+        <li><strong>Kruskal's time: O(E log E)</strong> dominated by sorting.</li>
+      </ul>
+    </div>
+    <div class="viva-tip"><span class="icon">💡</span><span>To trace Prim's: draw the graph. Circle vertex 0. At each step, draw a dashed boundary around all selected vertices, identify all edges crossing it, pick the minimum weight one, add that vertex, redraw boundary. Repeat.</span></div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     P5 — HEAP SORT
+═══════════════════════════════════════════════════════════ -->
+<div class="practical c5" id="p5">
+  <div class="practical-header">
+    <span class="p-num">PRACTICAL 5</span>
+    <div>
+      <h2>Heap Sort</h2>
+      <div class="file-tag">P5_HeapSort.cpp — Max heap for ascending, Min heap for descending</div>
+    </div>
+  </div>
+  <div class="practical-body">
+
+    <div class="section">
+      <div class="section-title">🏔️ Big Picture — What is a Heap?</div>
+      <p>A <strong>heap</strong> is a complete binary tree (all levels fully filled except possibly the last, which is filled left to right) stored cleverly as an <strong>array</strong> — no pointers needed. The position of each element in the array directly encodes its position in the tree.</p>
+      <p>For any node at index <code>i</code>: its <strong>left child is at index 2i+1</strong>, its <strong>right child is at 2i+2</strong>, and its <strong>parent is at (i-1)/2</strong>. This is the math that makes a tree out of an array.</p>
+      <p>Two types:</p>
+      <ul>
+        <li><strong>Max Heap:</strong> Every parent is LARGER than or equal to both its children. The root (index 0) holds the LARGEST element in the entire array.</li>
+        <li><strong>Min Heap:</strong> Every parent is SMALLER than or equal to both children. Root holds the SMALLEST element.</li>
+      </ul>
+      <p>Heap Sort uses the heap property to sort an array. <strong>Max Heap Sort gives ascending order. Min Heap Sort gives descending order.</strong></p>
+      <div class="analogy-box"><strong>Analogy:</strong> Max heap is like a company hierarchy — the boss (root) is always more senior than their subordinates. Heap sort works by repeatedly "retiring" the boss (extracting max), promoting the next most senior person (heapify), and collecting retired people in order.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">📦 Section 1 — The Heap Class</div>
+      <div class="code-block">
+        <div class="code-label">Heap class declaration</div>
+        <pre><span class="kw">class</span> <span class="ty">Heap</span> {
+<span class="kw">public</span>:
+    <span class="ty">int</span> arr[<span class="nu">100</span>];               <span class="cm">// stores the original input</span>
+    <span class="kw">void</span> <span class="fn">getArray</span>(<span class="ty">int</span> n);       <span class="cm">// reads n numbers from user into arr</span>
+    <span class="kw">void</span> <span class="fn">printArray</span>(<span class="ty">int</span>[], <span class="ty">int</span>); <span class="cm">// prints array elements</span>
+    <span class="kw">void</span> <span class="fn">maxHeapify</span>(<span class="ty">int</span>[], <span class="ty">int</span>, <span class="ty">int</span>); <span class="cm">// fix one node for max heap</span>
+    <span class="kw">void</span> <span class="fn">minHeapify</span>(<span class="ty">int</span>[], <span class="ty">int</span>, <span class="ty">int</span>); <span class="cm">// fix one node for min heap</span>
+    <span class="kw">void</span> <span class="fn">maxHeapSort</span>(<span class="ty">int</span>[], <span class="ty">int</span>); <span class="cm">// sort ascending using max heap</span>
+    <span class="kw">void</span> <span class="fn">minHeapSort</span>(<span class="ty">int</span>[], <span class="ty">int</span>); <span class="cm">// sort descending using min heap</span>
+};</pre>
+      </div>
+      <p>The class bundles together the array and all the operations. In <code>main()</code>, we copy the input into two separate arrays (arr1 and arr2) before sorting, so we can demonstrate both max and min heap sort independently from the same input.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔧 Section 2 — maxHeapify() — The Core Operation</div>
+      <p>Heapify is the fundamental operation. Given an array where only one node might violate the heap property (it might be too small for a max heap), heapify "pushes it down" to its correct position by swapping it with the largest child, then recursively fixing below.</p>
+      <div class="code-block">
+        <div class="code-label">maxHeapify — push a node down to its correct level</div>
+        <pre><span class="kw">void</span> <span class="ty">Heap</span>::<span class="fn">maxHeapify</span>(<span class="ty">int</span> arr[], <span class="ty">int</span> n, <span class="ty">int</span> i) {
+    <span class="ty">int</span> largest = i;       <span class="cm">// assume index i is the largest</span>
+    <span class="ty">int</span> left    = <span class="nu">2</span>*i + <span class="nu">1</span>; <span class="cm">// left child index</span>
+    <span class="ty">int</span> right   = <span class="nu">2</span>*i + <span class="nu">2</span>; <span class="cm">// right child index</span>
+
+    <span class="cm">// Is the left child larger than current 'largest'?</span>
+    <span class="kw">if</span> (left &lt; n &amp;&amp; arr[left] &gt; arr[largest])
+        largest = left;   <span class="cm">// left child is now the largest</span>
+
+    <span class="cm">// Is the right child larger than current 'largest'?</span>
+    <span class="kw">if</span> (right &lt; n &amp;&amp; arr[right] &gt; arr[largest])
+        largest = right;  <span class="cm">// right child is now the largest</span>
+
+    <span class="cm">// If the largest is NOT the root (i), swap and fix below</span>
+    <span class="kw">if</span> (largest != i) {
+        swap(arr[i], arr[largest]);
+        <span class="fn">maxHeapify</span>(arr, n, largest); <span class="cm">// the swapped-down element might still violate below</span>
+    }
+    <span class="cm">// If largest == i, root is already biggest — heap property holds, done!</span>
+}</pre>
+      </div>
+      <p><strong>Step by step:</strong> We check if either child is larger than the current node (index i). If a child is larger, that child should be the parent, not i. So we find which of the three (i, left, right) is the largest. If it's not i, we swap i with the largest child. But after swapping, the element we pushed down might now violate the heap property at its new position — so we recursively call maxHeapify on that position. This keeps going until the element reaches a position where it's larger than both its children, or it reaches a leaf.</p>
+      <p><code>minHeapify</code> is exactly the same but finds the <strong>smallest</strong> instead of largest, and swaps if a child is smaller than the parent.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">📊 Section 3 — maxHeapSort() — Two Phases</div>
+      <p>Heap sort has two distinct phases: first BUILD the heap from the unsorted array, then EXTRACT elements one by one to sort.</p>
+      <div class="code-block">
+        <div class="code-label">maxHeapSort — build heap then extract</div>
+        <pre><span class="kw">void</span> <span class="ty">Heap</span>::<span class="fn">maxHeapSort</span>(<span class="ty">int</span> arr[], <span class="ty">int</span> n) {
+
+    <span class="cm">// ── PHASE 1: Build Max Heap ──</span>
+    <span class="cm">// Start from last non-leaf node = n/2-1, go up to root (index 0)</span>
+    <span class="cm">// Leaf nodes (from n/2 to n-1) don't need heapifying — they're already trivially valid</span>
+    <span class="kw">for</span> (<span class="ty">int</span> i = n/<span class="nu">2</span> - <span class="nu">1</span>; i &gt;= <span class="nu">0</span>; i--)
+        <span class="fn">maxHeapify</span>(arr, n, i);
+    <span class="cm">// After this loop, arr[0] = maximum element of the entire array</span>
+
+    <span class="cm">// ── PHASE 2: Extract Maximum One by One ──</span>
+    <span class="kw">for</span> (<span class="ty">int</span> i = n - <span class="nu">1</span>; i &gt; <span class="nu">0</span>; i--) {
+        swap(arr[<span class="nu">0</span>], arr[i]); <span class="cm">// move current maximum (arr[0]) to the end</span>
+        <span class="fn">maxHeapify</span>(arr, i, <span class="nu">0</span>); <span class="cm">// fix the heap (size reduced by 1, so i = new size)</span>
+    }
+    <span class="cm">// Result: array is sorted in ascending order</span>
+}</pre>
+      </div>
+      <p><strong>Phase 1 — Building the heap:</strong> We start heapifying from the last <em>non-leaf</em> node (index n/2 - 1) and go up to the root. Why n/2-1? Because all nodes from index n/2 onwards are leaves — they have no children and already trivially satisfy the heap property. Going from the bottom up ensures that when we heapify a node, its subtrees are already valid heaps.</p>
+      <p><strong>Phase 2 — Extraction:</strong> The maximum is always at arr[0] (the root). We swap it with arr[i] (last position), effectively placing the maximum at the end of the array where it belongs in sorted order. Now arr[i] is "sealed off" (we reduce heap size to i). We call heapify on arr[0] to restore the heap property for the remaining elements (size i). The next maximum bubbles to arr[0]. We repeat, each time placing the next maximum at the second-to-last position, third-to-last, etc. After n-1 extractions, the array is fully sorted ascending.</p>
+      <p><strong>Why ascending?</strong> We always extract the maximum and place it at the end. So the largest element goes to position n-1, second largest to n-2, and so on. When read from left to right: small to large = ascending.</p>
+      <p><strong>Min Heap Sort gives descending</strong> for the same reason — smallest always goes to the end, so reading left to right gives large to small = descending.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🖥️ Section 4 — main() — How It All Runs</div>
+      <div class="code-block">
+        <div class="code-label">main — input, copy, sort both ways</div>
+        <pre>Heap h;
+<span class="ty">int</span> n;
+cout &lt;&lt; <span class="st">"Enter number of elements: "</span>; cin &gt;&gt; n;
+cout &lt;&lt; <span class="st">"Enter elements: "</span>; h.<span class="fn">getArray</span>(n);  <span class="cm">// stored in h.arr</span>
+
+<span class="ty">int</span> arr1[<span class="nu">100</span>], arr2[<span class="nu">100</span>];
+<span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; n; i++) {
+    arr1[i] = h.arr[i];  <span class="cm">// copy for max heap sort</span>
+    arr2[i] = h.arr[i];  <span class="cm">// copy for min heap sort</span>
+}
+
+h.<span class="fn">maxHeapSort</span>(arr1, n);   <span class="cm">// sorts arr1 ascending</span>
+h.<span class="fn">minHeapSort</span>(arr2, n);   <span class="cm">// sorts arr2 descending</span>
+
+cout &lt;&lt; <span class="st">"Sorted using Max Heap (Ascending): "</span>;   h.<span class="fn">printArray</span>(arr1, n);
+cout &lt;&lt; <span class="st">"Sorted using Min Heap (Descending): "</span>;  h.<span class="fn">printArray</span>(arr2, n);</pre>
+      </div>
+      <p>We copy the original array into two separate arrays before sorting, because sorting is in-place and modifies the array. This way we can demonstrate both sorting orders from the same original input.</p>
+    </div>
+
+    <div class="key-box">
+      <div class="key-box-title">⚡ Key Concepts for Viva</div>
+      <ul>
+        <li><strong>Heap = complete binary tree stored in array.</strong> No pointers — purely index arithmetic.</li>
+        <li><strong>Child/parent formulas:</strong> Left=2i+1, Right=2i+2, Parent=(i-1)/2.</li>
+        <li><strong>Max Heap → Ascending sort. Min Heap → Descending sort.</strong></li>
+        <li><strong>Heapify</strong> pushes a wrongly-placed node down to its correct level by comparing with children.</li>
+        <li><strong>Build heap starts from n/2-1</strong> (last non-leaf) and goes up — leaves don't need heapifying.</li>
+        <li><strong>Time complexity: O(n log n)</strong> — build heap is O(n), each extraction + heapify is O(log n), done n times.</li>
+        <li><strong>In-place sorting</strong> — no extra array needed. Space complexity O(1).</li>
+      </ul>
+    </div>
+    <div class="viva-tip"><span class="icon">💡</span><span>If mam asks "why start heapify from n/2-1?" — say: <strong>Nodes from index n/2 to n-1 are leaf nodes. Leaves have no children so they trivially satisfy the heap property. There's nothing to heapify there.</strong></span></div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     P6 — PROBABILISTIC
+═══════════════════════════════════════════════════════════ -->
+<div class="practical c6" id="p6">
+  <div class="practical-header">
+    <span class="p-num">PRACTICAL 6</span>
+    <div>
+      <h2>Probabilistic Data Structures</h2>
+      <div class="file-tag">P6_Probabilistic.cpp — Bloom Filter & Count-Min Sketch</div>
+    </div>
+  </div>
+  <div class="practical-body">
+
+    <div class="section">
+      <div class="section-title">🎲 Big Picture — What Are Probabilistic DS and Why?</div>
+      <p>Normal data structures give 100% correct answers but use a lot of memory as the dataset grows. <strong>Probabilistic data structures trade a tiny chance of being wrong for massive savings in memory and speed.</strong></p>
+      <p>Key guarantee: They can have <strong>false positives</strong> (say "element exists" when it doesn't) but they NEVER have <strong>false negatives</strong> (if they say "element does not exist", it definitely doesn't). The "maybe yes" answer can be wrong, but the "definitely no" answer is always correct.</p>
+      <p>This is useful in real systems: checking millions of malicious URLs, tracking which YouTube videos you've watched, spam filters, database query optimization. You can't store every item — you need an approximation that fits in memory.</p>
+      <div class="analogy-box"><strong>Analogy:</strong> A probabilistic DS is like a bouncer with a rough mental list. If they say "you're NOT on the list" — you are definitely not in. If they say "you ARE on the list" — there's a small chance they confused you with someone else. Still useful because the error rate is tiny and the bouncer can process millions of people quickly.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🌸 Section 1 — Bloom Filter: Structure and Idea</div>
+      <p>A Bloom Filter answers one question: <strong>"Has this element ever been inserted?"</strong> It uses a <strong>bit array</strong> (array of 0s and 1s) and <strong>multiple hash functions</strong>.</p>
+      <p><strong>Inserting an element:</strong> Run the element through all hash functions. Each hash function returns an index into the bit array. Set all those bit positions to 1.</p>
+      <p><strong>Checking if an element exists:</strong> Run it through the same hash functions. If ALL the bit positions are 1 — the element was probably inserted. If ANY bit position is 0 — the element was definitely never inserted.</p>
+      <p><strong>Why false positives happen:</strong> Different elements may hash to the same positions. So even if "grape" was never inserted, the positions it hashes to might have been set to 1 by "apple" and "banana". The filter can't tell the difference — it says "grape might be here" even though it isn't.</p>
+      <div class="code-block">
+        <div class="code-label">BloomFilter class — bit array + 2 hash functions</div>
+        <pre><span class="kw">class</span> <span class="ty">BloomFilter</span> {
+    <span class="ty">int</span> size;
+    vector&lt;<span class="ty">int</span>&gt; bit;  <span class="cm">// the bit array (all zeros initially)</span>
+<span class="kw">public</span>:
+    <span class="fn">BloomFilter</span>(<span class="ty">int</span> s) { size = s; bit.resize(size, <span class="nu">0</span>); } <span class="cm">// init all bits to 0</span>
+
+    <span class="cm">// Hash function 1: sum of ASCII values of all characters, mod size</span>
+    <span class="ty">int</span> <span class="fn">hash1</span>(string key) {
+        <span class="ty">int</span> sum = <span class="nu">0</span>;
+        <span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; key.length(); i++)
+            sum = (sum + key[i]) % size;  <span class="cm">// key[i] gives ASCII value of i-th char</span>
+        <span class="kw">return</span> sum;
+    }
+
+    <span class="cm">// Hash function 2: polynomial rolling hash (uses multiplier 31)</span>
+    <span class="ty">int</span> <span class="fn">hash2</span>(string key) {
+        <span class="ty">int</span> sum = <span class="nu">0</span>;
+        <span class="kw">for</span> (<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; key.length(); i++)
+            sum = (sum * <span class="nu">31</span> + key[i]) % size;  <span class="cm">// weight each char by its position</span>
+        <span class="kw">return</span> sum;
+    }
+
+    <span class="kw">void</span> <span class="fn">insert</span>(string key) {
+        bit[<span class="fn">hash1</span>(key)] = <span class="nu">1</span>;  <span class="cm">// set bit at position given by hash1</span>
+        bit[<span class="fn">hash2</span>(key)] = <span class="nu">1</span>;  <span class="cm">// set bit at position given by hash2</span>
+    }
+
+    <span class="ty">bool</span> <span class="fn">contains</span>(string key) {
+        <span class="kw">return</span> bit[<span class="fn">hash1</span>(key)] &amp;&amp; bit[<span class="fn">hash2</span>(key)];
+        <span class="cm">// returns true ONLY if BOTH bit positions are 1</span>
+        <span class="cm">// if either is 0, element was DEFINITELY never inserted → return false</span>
+    }
+};</pre>
+      </div>
+      <p><strong>Why two different hash functions?</strong> Using two (or more) hash functions reduces false positive probability. With one function, collision chance is high. With multiple independent functions, the chance that ALL positions coincidentally got set by other elements is much lower.</p>
+      <p><strong>hash1 vs hash2:</strong> hash1 simply adds ASCII values — "abc" and "bca" would give the same hash1 (since addition is commutative). hash2 uses multiplication by 31, making position in the string matter — "abc" ≠ "bca" in hash2. Having two functions with different behaviors makes them more independent.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">📊 Section 2 — Count-Min Sketch: Counting Frequencies</div>
+      <p>A Count-Min Sketch answers: <strong>"Approximately how many times has this element been seen?"</strong> It's like a Bloom Filter but instead of bits (0/1), it uses counters, and instead of one row, it has multiple rows.</p>
+      <p><strong>Structure:</strong> A 2D array of counters — rows represent different hash functions, columns represent hash positions.</p>
+      <p><strong>Inserting:</strong> For each hash function, increment the counter at the corresponding column.</p>
+      <p><strong>Estimating count:</strong> For each hash function, read the counter at its column. Return the MINIMUM across all rows. The minimum is the best estimate because counters can be overcounted (when different elements hash to the same column), but they can never be undercounted.</p>
+      <div class="code-block">
+        <div class="code-label">CountMinSketch class — 2D counter table</div>
+        <pre><span class="kw">class</span> <span class="ty">CountMinSketch</span> {
+    <span class="ty">int</span> width;
+    vector&lt;vector&lt;<span class="ty">int</span>&gt;&gt; table;  <span class="cm">// table[row][col] = counter</span>
+<span class="kw">public</span>:
+    <span class="fn">CountMinSketch</span>(<span class="ty">int</span> w) {
+        width = w;
+        table.resize(<span class="nu">2</span>, vector&lt;<span class="ty">int</span>&gt;(width, <span class="nu">0</span>));  <span class="cm">// 2 rows, width columns, all 0</span>
+    }
+    <span class="cm">// (hash1 and hash2 are same as BloomFilter)</span>
+
+    <span class="kw">void</span> <span class="fn">insert</span>(string key) {
+        table[<span class="nu">0</span>][<span class="fn">hash1</span>(key)]++;  <span class="cm">// increment counter in row 0 at hash1 position</span>
+        table[<span class="nu">1</span>][<span class="fn">hash2</span>(key)]++;  <span class="cm">// increment counter in row 1 at hash2 position</span>
+    }
+
+    <span class="ty">int</span> <span class="fn">estimate</span>(string key) {
+        <span class="ty">int</span> a = table[<span class="nu">0</span>][<span class="fn">hash1</span>(key)];  <span class="cm">// read counter from row 0</span>
+        <span class="ty">int</span> b = table[<span class="nu">1</span>][<span class="fn">hash2</span>(key)];  <span class="cm">// read counter from row 1</span>
+        <span class="kw">return</span> (a &lt; b) ? a : b;        <span class="cm">// return MINIMUM — best estimate</span>
+    }
+};</pre>
+      </div>
+      <p><strong>Why take the minimum?</strong> Each counter can be inflated by other elements that happen to hash to the same column (hash collision). But the true count is always ≤ the counter value. Among all the counters for a given element, the minimum one has been least affected by collisions — it's the closest to the true count. Hence minimum = best estimate.</p>
+      <p><strong>Example:</strong> "apple" is inserted twice. hash1("apple") = 5, hash2("apple") = 3. So table[0][5] = 2 and table[1][3] = 2. But if "mango" also hashes to position 5 in row 0, table[0][5] becomes 3 (overcounting). But table[1][3] is still 2 (if mango doesn't hash there). min(3, 2) = 2 — correct!</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🖥️ Section 3 — main() — Testing Both Structures</div>
+      <div class="code-block">
+        <div class="code-label">main — demonstrating Bloom Filter and Count-Min Sketch</div>
+        <pre><span class="ty">BloomFilter</span> bf(<span class="nu">10</span>);        <span class="cm">// bit array of size 10</span>
+bf.<span class="fn">insert</span>(<span class="st">"apple"</span>);
+bf.<span class="fn">insert</span>(<span class="st">"banana"</span>);
+
+cout &lt;&lt; bf.<span class="fn">contains</span>(<span class="st">"apple"</span>);  <span class="cm">// prints 1 — apple was inserted</span>
+cout &lt;&lt; bf.<span class="fn">contains</span>(<span class="st">"grape"</span>);  <span class="cm">// may print 0 (not there) or 1 (false positive!)</span>
+
+<span class="ty">CountMinSketch</span> cms(<span class="nu">10</span>);    <span class="cm">// 2 rows × 10 columns</span>
+cms.<span class="fn">insert</span>(<span class="st">"apple"</span>);       <span class="cm">// apple count becomes 1</span>
+cms.<span class="fn">insert</span>(<span class="st">"apple"</span>);       <span class="cm">// apple count becomes 2</span>
+cms.<span class="fn">insert</span>(<span class="st">"banana"</span>);      <span class="cm">// banana count becomes 1</span>
+
+cout &lt;&lt; cms.<span class="fn">estimate</span>(<span class="st">"apple"</span>);   <span class="cm">// prints 2</span>
+cout &lt;&lt; cms.<span class="fn">estimate</span>(<span class="st">"banana"</span>);  <span class="cm">// prints 1</span></pre>
+      </div>
+      <p>The main function creates a BloomFilter of size 10 and a CountMinSketch of width 10, performs some insertions and queries, and prints results to demonstrate both structures working. The size 10 is small for demonstration — real systems use much larger sizes to reduce false positive rates.</p>
+    </div>
+
+    <div class="key-box">
+      <div class="key-box-title">⚡ Key Concepts for Viva</div>
+      <ul>
+        <li><strong>Bloom Filter:</strong> Bit array + multiple hash functions. Only answers membership (yes/no). Never false negatives, can have false positives.</li>
+        <li><strong>Count-Min Sketch:</strong> 2D counter array. Estimates frequency. Uses minimum of counters across rows.</li>
+        <li><strong>False positive:</strong> Filter says "yes" even though element was never inserted. (bits set by other elements)</li>
+        <li><strong>False negative (never happens):</strong> If element was inserted, ALL its bit positions are 1, so filter always says "yes".</li>
+        <li><strong>Why minimum in CMS?</strong> Counters can only be over-counted (due to collisions), never under-counted. Minimum is least affected by collisions.</li>
+        <li><strong>Use case:</strong> Big data systems where exact answers would require too much memory (Google Chrome's safe browsing, Cassandra DB, Redis).</li>
+      </ul>
+    </div>
+    <div class="viva-tip"><span class="icon">💡</span><span>Key difference to state: <strong>Bloom Filter = membership (is it there?). Count-Min Sketch = frequency (how many times?).</strong> Bloom uses bits, CMS uses counters. Both use multiple hash functions. Both can overestimate, never underestimate.</span></div>
+
+  </div>
+</div>
+
+</main>
+</body>
+</html>
